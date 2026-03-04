@@ -25,7 +25,7 @@ class FileClient:
             self.sock.close()
             self.sock = None
 
-    # ── Команды ──────────────────────────────────────────────────────────────
+    # ── Команды 
 
     def cmd_list(self):
         self._send("LIST")
@@ -116,7 +116,7 @@ class FileClient:
         if response:
             print(f"[+] Сервер: {response}")
 
-    # ── Вспомогательные методы ───────────────────────────────────────────────
+    # ── Вспомогательные методы 
 
     def _send(self, text: str):
         self.sock.sendall((text + "\n").encode())
@@ -132,7 +132,7 @@ class FileClient:
             buf += byte
 
 
-# ── Точка входа ───────────────────────────────────────────────────────────────
+# ── Точка входа 
 
 def main():
     # Аргументы командной строки: [host] [port]

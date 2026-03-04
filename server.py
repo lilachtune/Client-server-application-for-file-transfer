@@ -1,8 +1,3 @@
-"""
-Файловый сервер — принимает подключения клиентов и обрабатывает команды:
-LIST, UPLOAD, DOWNLOAD, EXIT
-"""
-
 import socket
 import threading
 import os
@@ -121,7 +116,7 @@ def handle_download(conn: socket.socket, filename: str):
             conn.sendall(chunk)
 
 
-# ── Вспомогательные функции ──────────────────────────────────────────────────
+# ── Вспомогательные функции
 
 def send_line(conn: socket.socket, text: str):
     """Отправляет строку, завершённую символом новой строки."""
@@ -140,15 +135,15 @@ def recv_line(conn: socket.socket) -> str | None:
         buf += byte
 
 
-# ── Точка входа ──────────────────────────────────────────────────────────────
+# ── Точка входа 
 
 def main():
     server_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     server_sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     server_sock.bind((HOST, PORT))
     server_sock.listen(5)
-    print(f"[*] Сервер запущен на {HOST}:{PORT}")
-    print(f"[*] Директория хранения: {os.path.abspath(STORAGE_DIR)}")
+    print(f"Сервер запущен на {HOST}:{PORT}")
+    print(f"Директория хранения: {os.path.abspath(STORAGE_DIR)}")
 
     try:
         while True:
@@ -156,7 +151,7 @@ def main():
             thread = threading.Thread(target=handle_client, args=(conn, addr), daemon=True)
             thread.start()
     except KeyboardInterrupt:
-        print("\n[*] Сервер остановлен.")
+        print("\n Сервер остановлен.")
     finally:
         server_sock.close()
 
